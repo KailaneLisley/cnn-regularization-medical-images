@@ -1,0 +1,7 @@
+experiment,technique,parameters,epochs,best_val_loss,test_accuracy,precision,recall,f1,notes
+baseline,none,,,,,,,,
+data_augmentation,data_augmentation,,,,,,,,
+dropout,dropout,,,,,,,,
+l2,l2_weight_decay,,,,,,,,
+early_stopping,early_stopping,,,,,,,,
+combined,combined,,,,,,,,
