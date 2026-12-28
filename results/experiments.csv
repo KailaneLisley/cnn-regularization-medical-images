@@ -1,6 +1,6 @@
 experimento,epocas,batch_size,learning_rate,train_loss,val_loss,accuracy,precision_pneumonia,recall_pneumonia,f1_pneumonia
 Baseline,10,32,0.001,0.0912,0.1157,0.9580,0.9816,0.9614,0.9714
-Data Augmentation,10,32,0.001,0.1199,0.1226,0.9618,,,,
+Data Augmentation,10,32,0.001,0.1199,0.1226,0.9618,,,
 dropout,dropout,,,,,,,,
 l2,l2_weight_decay,,,,,,,,
 early_stopping,early_stopping,,,,,,,,
