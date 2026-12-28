@@ -72,6 +72,58 @@ Métricas previstas: loss, acurácia, precisão, recall e F1-score. Também ser�
 - O conjunto de teste não será usado para ajustar hiperparâmetros.
 - Imagens pequenas e um dataset didático não representam desempenho clínico.
 
-## Status
+## Resultados dos experimentos
 
-**Estrutura inicial criada.** As implementações serão desenvolvidas progressivamente durante o estudo.
+Foram realizados experimentos comparando uma CNN baseline com quatro técnicas de regularização:
+
+- Data Augmentation;
+- Dropout;
+- Regularização L2;
+- Early Stopping.
+
+Os experimentos foram conduzidos em duas rodadas. Na segunda rodada, foi adotado um procedimento controlado, com sementes fixas e seleção dos melhores pesos com base na perda de validação.
+
+### Comparação na validação — segunda rodada
+
+| Experimento | Acurácia | Precision (Pneumonia) | Recall (Pneumonia) | F1-score (Pneumonia) |
+|---|---:|---:|---:|---:|
+| Baseline | 96,18% | 97,67% | 97,17% | 97,42% |
+| Data Augmentation | **96,37%** | 97,68% | 97,43% | **97,55%** |
+| Dropout | 95,61% | 96,68% | 97,43% | 97,06% |
+| L2 | 96,18% | 96,95% | **97,94%** | 97,44% |
+| Early Stopping | 96,18% | 97,67% | 97,17% | 97,42% |
+
+O Data Augmentation apresentou a maior acurácia e o maior F1-score para Pneumonia. Já a regularização L2 apresentou o maior recall para essa classe.
+
+Nenhuma técnica foi superior em todas as métricas. Os resultados mostram que a avaliação de modelos de classificação deve considerar diferentes indicadores, e não somente a acurácia.
+
+### Avaliação final no conjunto de teste
+
+O modelo Data Augmentation foi selecionado previamente com base nos resultados de validação e avaliado uma única vez no conjunto de teste.
+
+| Métrica | Resultado |
+|---|---:|
+| Acurácia | 83,81% |
+| Precision — Pneumonia | 80,04% |
+| Recall — Pneumonia | 98,72% |
+| F1-score — Pneumonia | 88,40% |
+| Especificidade | 58,97% |
+
+Matriz de confusão:
+
+| Classe real | Previsto Normal | Previsto Pneumonia |
+|---|---:|---:|
+| Normal | 138 | 96 |
+| Pneumonia | 5 | 385 |
+
+O modelo identificou 385 das 390 imagens de Pneumonia, resultando em recall de 98,72%. Entretanto, classificou 96 das 234 imagens Normais como Pneumonia, evidenciando uma dificuldade de reconhecimento dessa classe no conjunto de teste.
+
+A diferença entre os resultados de validação e teste indica que o desempenho observado durante o desenvolvimento não se manteve integralmente na avaliação independente. A distribuição das classes também difere entre os conjuntos, reforçando a importância de analisar as métricas por classe.
+
+### Conclusão
+
+O projeto permitiu implementar uma CNN com PyTorch e investigar, experimentalmente, diferentes técnicas de regularização aplicadas à classificação de imagens médicas.
+
+Os resultados demonstraram que técnicas distintas podem produzir efeitos diferentes sobre precisão, recall, F1-score e especificidade. Também evidenciaram a importância de separar treinamento, validação e teste, preservar os dados de teste durante o desenvolvimento e avaliar o comportamento do modelo em cada classe.
+
+Este projeto possui finalidade exclusivamente educacional. Os resultados não representam validação clínica e o modelo não deve ser utilizado para diagnóstico médico.
