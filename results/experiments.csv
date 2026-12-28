@@ -3,5 +3,5 @@ Baseline,10,32,0.001,0.0912,0.1157,0.9580,0.9816,0.9614,0.9714
 Data Augmentation,10,32,0.001,0.1199,0.1226,0.9618,,,
 Dropout,10,32,0.001,0.1105,0.1041,0.9676,,,
 L2 Regularization,10,32,0.001,0.0835,0.0906,0.9676,,,
-early_stopping,early_stopping,,,,,,,,
+Early Stopping,14,32,0.001,0.0846,0.0881,0.9695,,,
 combined,combined,,,,,,,,
