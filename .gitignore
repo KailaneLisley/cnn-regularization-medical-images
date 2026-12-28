@@ -1,9 +1,12 @@
-# Dados e modelos gerados
+# Dados e arquivos temporários
 data/
+
+# Pesos de modelos: manter os artefatos versionados em results/models/
 *.pth
 *.pt
 *.ckpt
 *.onnx
+!results/models/*.pth
 
 # Python
 __pycache__/
