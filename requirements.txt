@@ -3,6 +3,7 @@ torchvision
 medmnist
 numpy
 matplotlib
+seaborn
 scikit-learn
 pandas
 Pillow
