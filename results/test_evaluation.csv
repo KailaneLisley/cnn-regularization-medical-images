@@ -1,0 +1,2 @@
+modelo,acuracia,precisao_pneumonia,recall_pneumonia,f1_pneumonia,especificidade,verdadeiros_negativos,falsos_positivos,falsos_negativos,verdadeiros_positivos
+Data Augmentation,0.8381410256410257,0.8004158004158004,0.9871794871794872,0.8840413318025259,0.5897435897435898,138,96,5,385
