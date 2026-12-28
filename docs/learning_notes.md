@@ -43,6 +43,7 @@ Registre conceitos com suas próprias palavras, dúvidas e conclusões práticas
 5. Métricas finais.
 6. Interpretação e limitações.
 
+
 # Aprendizados da avaliação final
 
 ### 1. Diferença entre validação e teste
